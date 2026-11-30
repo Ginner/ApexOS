@@ -21,7 +21,7 @@ User-level services: background processes, portal configuration, and account-lev
 
 **kanshi.nix**: Exposes only `enable`. Targets `hyprland-session.target` so it starts with Hyprland. Host-specific display profiles (`services.kanshi.settings`) are set directly in `hosts/<HOSTNAME>/home.nix` — this is the correct place for per-host display configuration. The laptop bundle enables this with `mkDefault true`.
 
-**xdg.nix**: Enables `xdg-desktop-portal-hyprland` and `xdg-desktop-portal-gtk`. Configures XDG user dirs — notably `downloads` maps to `~/INBOX` (not the standard `~/Downloads`). Sets MIME defaults:
+**xdg.nix**: Enables `xdg-desktop-portal-hyprland` and `xdg-desktop-portal-gtk`. Configures XDG user dirs — notably `download` maps to `~/Inbox`. Optional `externallyManagedRoots` exclude mounts from directory creation (see the root README). Sets MIME defaults:
 - `text/*` → nvim (via `nvim.desktop` entry, launched in kitty)
 - `application/pdf` → zathura
 - `image/*` → swayimg

@@ -91,6 +91,27 @@ myModules.shared.stylix.image = ./assets/wallpaper.jpg;
 myHomeModules.guiPrograms.quickshell.logo = ./assets/logo.svg;
 ```
 
+### XDG directories on external storage
+
+The ApexOS XDG module maps downloads to `~/Inbox` and music, videos, and
+pictures to subdirectories of `~/Media`. By default Home Manager creates
+these directories as usual. If a mount or another service manages some of
+them, set its roots in the consuming user's Home Manager configuration:
+
+```nix
+home-manager.users.${username}.myHomeModules.services.xdg.externallyManagedRoots = [
+  "/mnt/archive"
+];
+```
+
+Use absolute **strings**. With roots configured, XDG directory creation skips
+the roots and their descendants without checking whether they exist or are
+mounted. Matching is lexical: `/mnt/archive-local` is still local, and symlink
+aliases need their own entry. The XDG mappings and session variables stay
+intact. Other non-null `xdg.userDirs` entries (including `extraConfig`) are
+created normally; a leading `$HOME` refers to the configured home directory.
+`xdg.userDirs.createDirectories = false;` disables all creation.
+
 ### Icon Theme
 
 The ApexOS Stylix module enables Tela icons by default: `Tela-dark` for dark
