@@ -63,6 +63,7 @@
     {
       nixosModules.default = import ./nixosModules;
       homeManagerModules.default = import ./homeManagerModules;
+      homeManagerModules.workstation-opencode = import ./homeManagerModules/workstation-opencode.nix;
 
       lib.mkHost =
         {
