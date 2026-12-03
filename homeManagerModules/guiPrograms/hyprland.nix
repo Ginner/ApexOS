@@ -216,7 +216,7 @@ in
       settings = {
         general = {
           lock_cmd = "pidof hyprlock || hyprlock";
-          before_sleep_cmd = "pidof hyprlock || hyprlock --immediate";
+          before_sleep_cmd = "pidof hyprlock || hyprlock --grace 0";
           after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
         };
         listener =
@@ -230,7 +230,7 @@ in
           ++ [
             {
               timeout = 300;
-              on-timeout = "pidof hyprlock || hyprlock";
+              on-timeout = "pidof hyprlock || hyprlock --grace 5";
             }
             {
               timeout = 330;
