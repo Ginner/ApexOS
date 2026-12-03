@@ -4,12 +4,31 @@
   lib,
   ...
 }:
+let
+  cfg = config.myHomeModules.services.xdg;
+  dirs = config.xdg.userDirs;
+  createLocalDirectories = import ./xdg-create-directories.nix {
+    inherit lib dirs;
+    inherit (config.home) homeDirectory stateVersion;
+    inherit (cfg) externallyManagedRoots;
+  };
+in
 {
   options.myHomeModules.services.xdg = {
     enable = lib.mkEnableOption "enable xdg portals";
+    externallyManagedRoots = lib.mkOption {
+      type = lib.types.listOf (lib.types.strMatching "/.*");
+      default = [ ];
+      example = [ "/mnt/archive" ];
+      description = ''
+        Absolute directory names to exclude from XDG user directory creation.
+        Activation skips each root and its descendants without probing them.
+        An empty list uses Home Manager's stock directory creation.
+      '';
+    };
   };
 
-  config = lib.mkIf config.myHomeModules.services.xdg.enable {
+  config = lib.mkIf cfg.enable {
     xdg.enable = true;
 
     xdg.portal = {
@@ -26,7 +45,7 @@
       };
     };
 
-    xdg.userDirs = {
+    xdg.userDirs = lib.mapAttrs (_: lib.mkDefault) {
       enable = true;
       createDirectories = true;
       setSessionVariables = true;
@@ -40,6 +59,10 @@
       publicShare = null;
       templates = null;
     };
+
+    home.activation.createXdgUserDirectories = lib.mkIf (
+      cfg.externallyManagedRoots != [ ] && dirs.enable && dirs.createDirectories
+    ) (lib.mkForce (lib.hm.dag.entryAfter [ "linkGeneration" ] createLocalDirectories));
 
     xdg.desktopEntries.nvim = {
       name = "Neovim";
