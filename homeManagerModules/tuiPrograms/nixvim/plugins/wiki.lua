@@ -126,7 +126,11 @@ function M.setup(opts)
     ["<plug>(wiki-tags)"] = "<leader>wo",
     ["<plug>(wiki-journal)"] = "<leader>wjd",
   }
-  vim.g.wiki_mappings_local = { ["<plug>(wiki-toc)"] = "<leader>wh" }
+  vim.g.wiki_mappings_local = {
+    ["<plug>(wiki-toc)"] = "<leader>wh",
+    ["<plug>(wiki-export)"] = "<leader>wE",
+    ["x_<plug>(wiki-export)"] = "<leader>wE",
+  }
   vim.g.wiki_mappings_local_journal = {
     ["<plug>(wiki-journal-next)"] = "<leader>wjn",
     ["<plug>(wiki-journal-prev)"] = "<leader>wjp",
@@ -185,8 +189,10 @@ function M.setup(opts)
   end, { desc = "Open next week's plan" })
 
   vim.keymap.set("n", "<leader>wz", "<cmd>NotesFind<CR>", { desc = "Find a wiki page" })
+  vim.keymap.set("n", "<leader>W", "<cmd>NotesGrep<CR>", { desc = "Search notes" })
   vim.keymap.set("n", "<leader>w/", "<cmd>NotesGrep<CR>", { desc = "Search notes" })
   vim.keymap.set("n", "<leader>wjw", "<cmd>WikiReview<CR>", { desc = "Open this week's review" })
+  vim.keymap.set("n", "<leader>wpw", "<cmd>WikiPlan<CR>", { desc = "Open next week's plan" })
   vim.keymap.set("n", "<leader>wjP", "<cmd>WikiPlan<CR>", { desc = "Open next week's plan" })
 end
 

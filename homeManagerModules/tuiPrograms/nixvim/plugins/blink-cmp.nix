@@ -28,15 +28,17 @@ in
           keymap = {
             preset = "none";
             "<Tab>" = [
-              { __raw = ''function(cmp) return vim.bo.filetype ~= "markdown" and cmp.select_next() end''; }
+              "snippet_forward"
+              "select_next"
               "fallback"
             ];
             "<S-Tab>" = [
-              { __raw = ''function(cmp) return vim.bo.filetype ~= "markdown" and cmp.select_prev() end''; }
+              "snippet_backward"
+              "select_prev"
               "fallback"
             ];
             "<CR>" = [
-              { __raw = ''function(cmp) return vim.bo.filetype ~= "markdown" and cmp.accept() end''; }
+              "accept"
               "fallback"
             ];
             "<C-Space>" = showCompletion;
@@ -74,11 +76,9 @@ in
               "snippets"
               "buffer"
             ];
-            per_filetype.markdown = [
-              "lsp"
-              "path"
-              "snippets"
-            ];
+            # Include buffer words even when an LSP or path provider has matches.
+            providers.lsp.fallbacks.__empty = null;
+            providers.path.fallbacks.__empty = null;
             providers.snippets.opts = {
               friendly_snippets = false;
               search_paths.__raw = ''vim.tbl_map(vim.fs.dirname, vim.api.nvim_get_runtime_file("snippets/package.json", true))'';
@@ -87,10 +87,10 @@ in
 
           completion = {
             list = {
-              max_items = 6;
+              max_items = 12;
               selection = {
                 preselect = false;
-                auto_insert = false;
+                auto_insert = true;
               };
             };
             documentation.auto_show = false;

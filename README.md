@@ -161,16 +161,17 @@ Plugins:
 | Plugin         | Use case                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------ |
 | `autoclose`    | Lightweight automatic pair insertion, disabled for quotes/backticks in Markdown and LaTeX. |
-| `blink-cmp`    | Short completion menus for LSP results, paths, and snippets; buffer words outside Markdown. |
+| `blink-cmp`    | Short completion menus for LSP results, paths, snippets, and buffer words.                  |
 | `dashboard`    | Start screen for empty Neovim sessions with search actions and bookmarks.                  |
 | `gitsigns`     | Git change signs in the sign column.                                                       |
 | `lsp`          | Language servers for Nix, Markdown, and optionally LaTeX.                                  |
 | `lualine`      | Statusline and buffer/tab display.                                                         |
-| `mkdnflow`     | Markdown table editing, lists, and task states.                                            |
+| `mkdx`         | Markdown list continuation and indentation.                                                |
 | `telescope`    | File and text search UI.                                                                   |
 | `treesitter`   | Syntax highlighting, indentation, and optional LaTeX textobjects.                          |
 | `undotree`     | Visual undo history browser.                                                               |
 | `vim-surround` | Add/change/delete surrounding delimiters.                                                  |
+| `vim-table-mode` | Create and align pipe tables as you type.                                                |
 | `vimtex`       | Optional LaTeX editing, build, and viewer integration.                                     |
 | `web-devicons` | Filetype icons for plugins that support them.                                              |
 | `wiki.vim`     | Optional note navigation, backlinks, journals, and page templates.                        |

@@ -36,7 +36,7 @@ shortcuts work from outside the wiki too.
 | --- | --- |
 | Open the wiki index | `Space ww` or `:WikiIndex` |
 | Find a note by path | `Space wz` or `:NotesFind` |
-| Search the text of all notes | `Space w/` or `:NotesGrep` |
+| Search the text of all notes | `Space W`, `Space w/`, or `:NotesGrep` |
 | Find tagged notes | `Space wo` or `:WikiTags` |
 | Jump to a heading in this note | `Space wh` or `:WikiToc` |
 | Insert a link to an existing note | `Space wa` (normal/visual) or `Ctrl-Q` (insert) |
@@ -68,7 +68,7 @@ Existing notes are saved when following wiki links. Write new notes with
 | Move to the previous or next existing entry | `Space wjp` / `Space wjn` from a journal entry |
 | Draft a summary from journal entries | `Space wu` / `Space wm` for the week/month, from the journal |
 | Open this week's review | `Space wjw` or `:WikiReview` |
-| Open next week's plan | `Space wjP` or `:WikiPlan` |
+| Open next week's plan | `Space wpw`, `Space wjP`, or `:WikiPlan` |
 
 New daily notes, reviews, and plans start with simple templates. Reviews
 and plans use `YYYY-Www.md`, with the ISO week-year. They are separate from
@@ -96,25 +96,34 @@ wiki.style = "file-path-stem"
 Wikilinks resolve relative to the current note first, then against the
 wiki root if the relative file doesn't exist.
 
-- In insert mode, `Ctrl-Space` or `Ctrl-J` opens completion or toggles its documentation.
-  `Ctrl-N` / `Ctrl-P` select, `Ctrl-Y` accepts, and `Ctrl-E` dismisses it.
-- Markdown completion is capped at six items. It offers link targets, paths,
-  and snippets, with no buffer-word suggestions. `Enter` remains an editing
-  key in Markdown: newline, continue a list, or move to the next table row.
-- Type `mdlink`, `mdtask`, `mdfence`, or `mdtable`, then select and accept
-  the snippet. Use `Ctrl-L` / `Ctrl-H` to jump between its placeholders.
+- `Tab` / `Shift-Tab` cycle through suggestions and put the selected text
+  into the buffer. You can keep typing without pressing `Enter`.
+  `Enter` or `Ctrl-Y` explicitly accepts the selected item; `Ctrl-E` closes
+  the menu. `Ctrl-Space` or `Ctrl-J` opens it or toggles documentation.
+- The menu shows up to 12 items, including buffer words, link targets, paths,
+  and snippets.
+- Type `mdlink`, `mdtask`, `mdfence`, or `mdtable`, then select the snippet
+  and press `Enter` to expand it. `Tab` / `Shift-Tab` (or `Ctrl-L` / `Ctrl-H`)
+  jump between its placeholders.
 
 ## Tables and tasks
 
 | I want to… | Key or command |
 | --- | --- |
-| Create a table with three columns and two body rows | `:MkdnTable 3 2` |
-| Move between cells | `Tab` / `Shift-Tab` in insert mode |
-| Add a row below or above | `Space ir` / `Space iR` |
-| Add a column after or before | `Space ic` / `Space iC` |
-| Delete a row or column | `Space dr` / `Space dc` |
-| Realign the table under the cursor | `Space tf` or `:MkdnTableFormat` |
-| Change a task's state | `Ctrl-Space` in normal or visual mode, or `:MkdnToggleToDo` |
+| Enable or disable table editing in this buffer | `Space tm` or `:TableModeToggle` |
+| Create a table | With table mode on, type `\| Name \| Value \|`, then `\|\|` on the next line, then a data row |
+| Convert delimited lines to table rows | Select lines and use `Space tt` or `:'<,'>Tableize` |
+| Move one cell left / right / up / down | `[\|` / `]\|` / `{\|` / `}\|` in normal mode |
+| Add a row | Open a line with `o` / `O` and type a pipe row |
+| Add a column after or before | `Space tic` / `Space tiC` |
+| Delete a row or column | `Space tdd` / `Space tdc` |
+| Realign the table under the cursor | `Space tr` in table mode, or `:TableModeRealign` anytime |
+| Continue a list | `Enter` in insert mode or `o` / `O` in normal mode |
+| Indent or unindent a list item | `>>` / `<<` in normal mode, `Ctrl-T` / `Ctrl-D` in insert mode |
+| Change a task's state | `Ctrl-Space` in normal or visual mode, or `:MarkdownToggleTask` |
+
+Cell motions and column editing require table mode. `:Tableize` converts
+rows; add the Markdown header separator yourself if you didn't include one.
 
 Checkboxes cycle `[ ]` → `[/]` → `[x]` → `[-]` → `[ ]`. Legacy `[X]` and
 `[w]` are recognized as complete and won't-do. The toggle affects the

@@ -23,7 +23,7 @@ Terminal UI programs — full-screen TUI applications that work without a compos
 
 ## Module notes
 
-**nixvim/default.nix**: Follows the standard `myHomeModules.tuiPrograms.nixvim.enable` pattern. The laptop bundle enables it with `mkDefault true`. Requires `inputs.nixvim.homeModules.nixvim` to be imported at the host level (`hosts/<HOSTNAME>/home.nix`). Sub-files: `options.nix`, `keymaps.nix`, `autocommands.nix`, and plugins under `plugins/` (lsp, cmp, treesitter, lualine, autoclose, mkdnflow).
+**nixvim/default.nix**: Follows the standard `myHomeModules.tuiPrograms.nixvim.enable` pattern. The laptop bundle enables it with `mkDefault true`. Requires `inputs.nixvim.homeModules.nixvim` to be imported by the host. Markdown editing uses mkdx and vim-table-mode; setting `notes.root` enables wiki.vim. See `docs/neovim-notes.md` for the workflow and keybindings.
 
 **yazi.nix**: Exposes `enableZshIntegration` (default true). Configures openers for edit/pdf/image/open using `kitty`, `zathura`, `swayimg`, and `xdg-open` respectively. Shell wrapper named `y`. Enables `stylix.targets.yazi`.
 

@@ -1,0 +1,37 @@
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+{
+  config = lib.mkIf config.myHomeModules.tuiPrograms.nixvim.enable {
+    programs.nixvim = {
+      extraPlugins = with pkgs.vimPlugins; [
+        mkdx
+        vim-table-mode
+      ];
+      globals = {
+        table_mode_corner = "|";
+        table_mode_syntax = 0;
+        "mkdx#settings" = {
+          auto_update.enable = 0;
+          map.enable = 0;
+          highlight.enable = 0;
+          links = {
+            conceal = 0;
+            fragment.complete = 0;
+          };
+          tokens.enter = [
+            "-"
+            "*"
+            "+"
+            ">"
+          ];
+        };
+      };
+      extraFiles."after/ftplugin/markdown.lua".source = ./markdown.lua;
+    };
+  };
+}

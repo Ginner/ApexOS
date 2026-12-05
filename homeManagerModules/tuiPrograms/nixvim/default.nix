@@ -27,7 +27,7 @@ in
     ./plugins/git.nix
     ./plugins/treesitter.nix
     ./plugins/latex.nix
-    ./plugins/mkdnflow.nix
+    ./plugins/markdown.nix
     ./plugins/wiki.nix
   ];
 
