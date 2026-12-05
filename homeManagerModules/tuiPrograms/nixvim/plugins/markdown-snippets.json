@@ -1,0 +1,18 @@
+{
+  "Markdown link": {
+    "prefix": "mdlink",
+    "body": "[${1:label}](${2:target})$0"
+  },
+  "Markdown task": {
+    "prefix": "mdtask",
+    "body": "- [ ] $0"
+  },
+  "Markdown code fence": {
+    "prefix": "mdfence",
+    "body": ["```${1:language}", "$0", "```"]
+  },
+  "Markdown table": {
+    "prefix": "mdtable",
+    "body": ["| ${1:Column} | ${2:Column} |", "| --- | --- |", "| $0 | |"]
+  }
+}

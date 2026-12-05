@@ -28,6 +28,7 @@ in
     ./plugins/treesitter.nix
     ./plugins/latex.nix
     ./plugins/mkdnflow.nix
+    ./plugins/wiki.nix
   ];
 
   config = lib.mkIf cfg.enable {
@@ -51,9 +52,8 @@ in
         web-devicons.enable = true;
         vim-surround.enable = true;
       };
-    };
-    home.file = {
-      ".config/nvim/after/queries/markdown/highlights.scm".text = ''
+      dependencies.ripgrep.enable = true;
+      extraFiles."after/queries/markdown/highlights.scm".text = ''
         ;; extends
         (list_item [
           (list_marker_plus)
@@ -68,10 +68,10 @@ in
         ((task_list_marker_checked) @my_checked (#set! conceal "󰄵"))
         ((task_list_marker_unchecked) @my_unchecked (#set! conceal "󰄱"))
       '';
-      ".config/nvim/after/queries/markdown_inline/highlights.scm".text = ''
+      extraFiles."after/queries/markdown_inline/highlights.scm".text = ''
         ;; extends
         (shortcut_link (link_text) @my_partial (#lua-match? @my_partial "^/$") (#offset! @my_partial 0 -3 0 0)(#set! conceal "󱗝"))
-        (shortcut_link (link_text) @my_wont_do (#lua-match? @my_wont_do "^-$") (#offset! @my_wont_do 0 -3 0 0)(#set! conceal "󰅘"))
+        (shortcut_link (link_text) @my_wont_do (#lua-match? @my_wont_do "^[-w]$") (#offset! @my_wont_do 0 -3 0 0)(#set! conceal "󰅘"))
       '';
     };
   };

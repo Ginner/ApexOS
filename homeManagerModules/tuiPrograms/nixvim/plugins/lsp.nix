@@ -6,6 +6,21 @@ in
 
 {
   config = lib.mkIf cfg.enable {
+    # Mkdnflow can detect the command-line buffer before the LSP is enabled.
+    programs.nixvim.autoCmd = [
+      {
+        event = [ "VimEnter" ];
+        once = true;
+        desc = "Attach Marksman to Markdown opened during startup";
+        callback.__raw = ''
+          function()
+            if vim.bo.filetype == "markdown" and vim.lsp.is_enabled("marksman") then
+              vim.lsp.enable("marksman")
+            end
+          end
+        '';
+      }
+    ];
     programs.nixvim.plugins.lsp = {
       enable = true;
       servers = {

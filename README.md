@@ -161,21 +161,25 @@ Plugins:
 | Plugin         | Use case                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------ |
 | `autoclose`    | Lightweight automatic pair insertion, disabled for quotes/backticks in Markdown and LaTeX. |
-| `blink-cmp`    | Fast completion menu backed by LSP, path, and buffer sources; snippets are intentionally disabled for now. |
+| `blink-cmp`    | Short completion menus for LSP results, paths, and snippets; buffer words outside Markdown. |
 | `dashboard`    | Start screen for empty Neovim sessions with search actions and bookmarks.                  |
 | `gitsigns`     | Git change signs in the sign column.                                                       |
 | `lsp`          | Language servers for Nix, Markdown, and optionally LaTeX.                                  |
 | `lualine`      | Statusline and buffer/tab display.                                                         |
-| `mkdnflow`     | Markdown/wiki-style navigation and task handling.                                          |
+| `mkdnflow`     | Markdown table editing, lists, and task states.                                            |
 | `telescope`    | File and text search UI.                                                                   |
 | `treesitter`   | Syntax highlighting, indentation, and optional LaTeX textobjects.                          |
 | `undotree`     | Visual undo history browser.                                                               |
 | `vim-surround` | Add/change/delete surrounding delimiters.                                                  |
 | `vimtex`       | Optional LaTeX editing, build, and viewer integration.                                     |
 | `web-devicons` | Filetype icons for plugins that support them.                                              |
+| `wiki.vim`     | Optional note navigation, backlinks, journals, and page templates.                        |
 
 Dashboard bookmarks default to generated NixVim config and `.zshrc`. Override
 them with `myHomeModules.tuiPrograms.nixvim.dashboard.bookmarks`.
+
+See the [Neovim notes cheatsheet](docs/neovim-notes.md) for wiki setup,
+journaling, completion, snippets, and Markdown table commands.
 
 Spelling is declarative and optional. English is enabled by default:
 

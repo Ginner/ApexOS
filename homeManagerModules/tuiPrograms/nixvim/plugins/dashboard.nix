@@ -34,7 +34,7 @@ in
       default = [
         {
           key = "n";
-          name = "NixVim config";
+          name = "Vim config";
           path = "${config.xdg.configHome}/nvim/init.lua";
         }
         {
@@ -51,36 +51,57 @@ in
     programs.nixvim.plugins.dashboard = {
       enable = true;
       settings = {
-        theme = "doom";
+        theme = "hyper";
         config = {
           header = [
             "APEXOS"
             "NEOVIM"
           ];
-          center = [
+          mru = {
+            enable = true;
+            limit = 6;
+          };
+          project = {
+            enable = true;
+            limit = 4;
+            action.__raw = ''function(path) require("telescope.builtin").find_files({ cwd = path }) end'';
+          };
+          packages.enable = false;
+          shortcut = [
             {
-              icon = " ";
-              desc = "Find files";
+              desc = "Files";
               key = "f";
-              key_format = " %s";
               action = "Telescope find_files";
             }
             {
-              icon = "󰱼 ";
-              desc = "Live grep";
+              desc = "Grep";
               key = "g";
-              key_format = " %s";
               action = "Telescope live_grep";
             }
           ]
+          ++ lib.optionals (cfg.notes.root != null) [
+            {
+              desc = "Find note";
+              key = "w";
+              action = "NotesFind";
+            }
+            {
+              desc = "Note grep";
+              key = "s";
+              action = "NotesGrep";
+            }
+            {
+              desc = "Journal";
+              key = "d";
+              action = "WikiJournal";
+            }
+          ]
           ++ map (bookmark: {
-            icon = " ";
             desc = bookmark.name;
             key = bookmark.key;
-            key_format = " %s";
-            action.__raw = ''function() vim.cmd.edit(vim.fn.fnameescape(vim.fn.expand(${builtins.toJSON bookmark.path}))) end'';
+            action.__raw = "function() vim.cmd.edit(vim.fn.fnameescape(vim.fn.expand(${builtins.toJSON bookmark.path}))) end";
           }) dashboardCfg.bookmarks;
-          footer = [ "Reusable NixOS layer" ];
+          footer = [ "" ];
         };
       };
     };
