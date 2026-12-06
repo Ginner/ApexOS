@@ -122,6 +122,14 @@ wiki root if the relative file doesn't exist.
 | Indent or unindent a list item | `>>` / `<<` in normal mode, `Ctrl-T` / `Ctrl-D` in insert mode |
 | Change a task's state | `Ctrl-Space` in normal or visual mode, or `:MarkdownToggleTask` |
 
+Markdown uses two spaces per indentation step. In a consecutive numbered
+list, `>>` or `Ctrl-T` nests an item under its previous sibling, and `<<`
+or `Ctrl-D` brings it back out. For example, press `Enter` after `2. That`,
+then `Ctrl-T` to start `2.1`; `Enter` continues with `2.2`. The dotted
+labels are a plain-text outline. For a list that also renders as nested
+Markdown, use single-number markers (`1.`, `2.`) and indent the child list
+to the start of the parent item's text.
+
 Cell motions and column editing require table mode. `:Tableize` converts
 rows; add the Markdown header separator yourself if you didn't include one.
 

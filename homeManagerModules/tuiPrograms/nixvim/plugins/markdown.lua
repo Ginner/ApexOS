@@ -1,5 +1,10 @@
 local buf = vim.api.nvim_get_current_buf()
 
+vim.opt_local.expandtab = true
+vim.opt_local.tabstop = 2
+vim.opt_local.softtabstop = 2
+vim.opt_local.shiftwidth = 2
+
 local function map(mode, key, action, desc)
   vim.keymap.set(mode, key, action, { buffer = buf, silent = true, desc = desc })
 end
@@ -8,10 +13,18 @@ map("i", "<CR>", "<Plug>(mkdx-enter)", "Continue Markdown list")
 map("i", "<S-CR>", "<Plug>(mkdx-shift-enter)", "Continue list item on a new line")
 map("n", "o", "<Plug>(mkdx-o)", "Open a line below and continue Markdown list")
 map("n", "O", "<Plug>(mkdx-shift-o)", "Open a line above and continue Markdown list")
-map("n", ">>", "<Plug>(mkdx-indent)", "Indent Markdown list item")
-map("n", "<<", "<Plug>(mkdx-unindent)", "Unindent Markdown list item")
-map("i", "<C-t>", "<Plug>(mkdx-indent-insert)", "Indent Markdown list item")
-map("i", "<C-d>", "<Plug>(mkdx-unindent-insert)", "Unindent Markdown list item")
+local function indent(direction, fallback)
+  return function()
+    if not require("apex.markdown-outline").shift(direction) then
+      vim.api.nvim_feedkeys(vim.keycode(fallback), "mi", false)
+    end
+  end
+end
+
+map("n", ">>", indent(1, "<Plug>(mkdx-indent)"), "Indent Markdown list item")
+map("n", "<<", indent(-1, "<Plug>(mkdx-unindent)"), "Unindent Markdown list item")
+map("i", "<C-t>", indent(1, "<Plug>(mkdx-indent-insert)"), "Indent Markdown list item")
+map("i", "<C-d>", indent(-1, "<Plug>(mkdx-unindent-insert)"), "Unindent Markdown list item")
 
 local next_state = {
   [" "] = "/",
@@ -29,6 +42,9 @@ vim.api.nvim_buf_create_user_command(buf, "MarkdownToggleTask", function(args)
     local marker, state, rest = line:match("^(%s*[-+*]%s+%[)(.)%](.*)$")
     if not marker then
       marker, state, rest = line:match("^(%s*%d+[.)]%s+%[)(.)%](.*)$")
+    end
+    if not marker then
+      marker, state, rest = line:match("^([ \t]+%d[%d.]*%.%d+%.?%s+%[)(.)%](.*)$")
     end
     if marker and next_state[state] and (rest == "" or rest:match("^%s")) then
       local row = args.line1 + index - 2

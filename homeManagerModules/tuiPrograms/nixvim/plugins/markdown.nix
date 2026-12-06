@@ -32,6 +32,7 @@
         };
       };
       extraFiles."after/ftplugin/markdown.lua".source = ./markdown.lua;
+      extraFiles."lua/apex/markdown-outline.lua".source = ./markdown-outline.lua;
     };
   };
 }
