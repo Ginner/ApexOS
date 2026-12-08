@@ -69,7 +69,7 @@ let
     ++ lib.optionals (cfg.backlightDevice != "") [ "--device=${cfg.backlightDevice}" ];
     inhibitCommand = [
       "${pkgs.systemd}/bin/systemd-inhibit"
-      "--what=idle:sleep"
+      "--what=idle"
       "--mode=block"
       "--who=ApexOS Quickshell"
       "--why=Bar stay-awake control"
