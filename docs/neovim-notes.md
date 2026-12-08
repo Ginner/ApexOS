@@ -57,8 +57,8 @@ For headings use `[label](note.md#heading-slug)` or `[[note#Heading]]`.
 For an existing local resource such as a PDF, use its relative path in a
 Markdown link, e.g. `[manual](../resources/manual.pdf)`. Web links and
 local resources open through the system's default application.
-`Space fp` shows the saved file in a read-only floating window. It also
-works on local filenames outside the wiki.
+`Space fp` shows the saved file in a read-only floating window with Telescope's
+preview colors and syntax highlighting. It also works on local filenames outside the wiki.
 Add `:topic:` to a note to make it discoverable via the tag picker.
 
 Existing notes are saved when following wiki links. Write new notes with

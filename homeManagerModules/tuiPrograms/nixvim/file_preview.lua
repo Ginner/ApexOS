@@ -56,7 +56,7 @@ function M.open()
 
   local width = math.max(1, math.floor(vim.o.columns * 0.8))
   local height = math.max(1, math.floor(vim.o.lines * 0.6))
-  vim.api.nvim_open_win(buf, true, {
+  local win = vim.api.nvim_open_win(buf, true, {
     relative = "editor",
     row = math.floor((vim.o.lines - height) / 2) - 1,
     col = math.floor((vim.o.columns - width) / 2),
@@ -68,6 +68,11 @@ function M.open()
   })
   for _, key in ipairs({ "q", "<Esc>" }) do
     vim.keymap.set("n", key, "<cmd>close<CR>", { buffer = buf, nowait = true })
+  end
+  vim.wo[win].winhighlight = "NormalFloat:TelescopePreviewNormal,FloatBorder:TelescopePreviewBorder,FloatTitle:TelescopePreviewTitle"
+  local ft = vim.filetype.match({ filename = path, buf = buf })
+  if ft then
+    require("telescope.previewers.utils").highlighter(buf, ft)
   end
 end
 
