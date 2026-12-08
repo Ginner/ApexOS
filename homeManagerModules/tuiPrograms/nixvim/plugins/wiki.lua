@@ -44,7 +44,7 @@ function M.setup(opts)
   vim.g.wiki_root = vim.fn.fnamemodify(vim.fs.normalize(opts.root), ":p")
   vim.g.wiki_index_name = opts.indexName
   vim.g.wiki_filetypes = { "md", "markdown", "wiki" }
-  vim.g.wiki_global_load = 0
+  vim.g.wiki_global_load = 1
   vim.g.wiki_completion_enabled = 0
   vim.g.wiki_tag_scan_num_lines = "all"
   vim.g.wiki_write_on_nav = 1
@@ -92,7 +92,7 @@ function M.setup(opts)
       resolver = function(url)
         local target = vim.fn["wiki#url#utils#url_decode"](vim.split(url.stripped, "#", { plain = true })[1])
         local extension = vim.fn.fnamemodify(target, ":e")
-        if extension ~= "" and not vim.tbl_contains(vim.g.wiki_filetypes, extension) then
+        if target ~= "" and not vim.tbl_contains(vim.g.wiki_filetypes, extension) then
           local file = vim.fn["wiki#url#resolvers#file"](vim.tbl_extend("force", url, {
             scheme = "file",
             stripped = target,
@@ -136,13 +136,19 @@ function M.setup(opts)
     ["<plug>(wiki-journal-prev)"] = "<leader>wjp",
   }
 
+  local function note_path(ctx)
+    local root = notes_root()
+    return root and vim.fs.relpath(root, vim.fn.resolve(ctx.path))
+  end
+
   local templates = {}
   for _, rule in ipairs(opts.templates or {}) do
     local pattern = vim.regex(rule.pattern)
     local file = vim.fs.normalize(rule.file)
     table.insert(templates, {
       match_func = function(ctx)
-        return pattern:match_str(ctx.path_wiki) ~= nil
+        local path = note_path(ctx)
+        return path ~= nil and pattern:match_str(path) ~= nil
       end,
       source_filename = vim.startswith(file, "/") and file or vim.fs.joinpath(vim.g.wiki_root, file),
     })
@@ -151,7 +157,8 @@ function M.setup(opts)
   local function template(directory, filename_pattern, title, sections)
     table.insert(templates, {
       match_func = function(ctx)
-        return vim.fs.dirname(ctx.path_wiki) == directory and ctx.name:match(filename_pattern) ~= nil
+        local path = note_path(ctx)
+        return path ~= nil and vim.fs.dirname(path) == directory and ctx.name:match(filename_pattern) ~= nil
       end,
       source_func = function(ctx)
         vim.api.nvim_buf_set_lines(0, 0, -1, false, { "# " .. ctx.name .. title, "", unpack(sections) })
@@ -194,26 +201,6 @@ function M.setup(opts)
   vim.keymap.set("n", "<leader>wjw", "<cmd>WikiReview<CR>", { desc = "Open this week's review" })
   vim.keymap.set("n", "<leader>wpw", "<cmd>WikiPlan<CR>", { desc = "Open next week's plan" })
   vim.keymap.set("n", "<leader>wjP", "<cmd>WikiPlan<CR>", { desc = "Open next week's plan" })
-end
-
-function M.attach()
-  -- wiki.vim 0.12 requires an existing index for its scoped autoload.
-  -- Also initialize notes under the configured root before an index exists.
-  vim.api.nvim_create_autocmd({ "BufEnter", "BufNewFile" }, {
-    group = vim.api.nvim_create_augroup("ApexWiki", { clear = true }),
-    pattern = { "*.md", "*.markdown", "*.wiki" },
-    callback = function(event)
-      if vim.b[event.buf].wiki then
-        return
-      end
-      local root = notes_root()
-      local path = vim.fn.resolve(event.file)
-      path = vim.fn.fnamemodify(path, ":p")
-      if root and vim.fs.relpath(root, path) then
-        vim.cmd.WikiEnable()
-      end
-    end,
-  })
 end
 
 return M

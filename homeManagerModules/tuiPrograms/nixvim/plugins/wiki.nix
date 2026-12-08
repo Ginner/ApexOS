@@ -81,9 +81,6 @@ in
       extraConfigLuaPre = ''
         require("apex.wiki").setup(${config.lib.nixvim.toLuaObject notes})
       '';
-      extraFiles."after/plugin/apex-wiki.lua".text = ''
-        require("apex.wiki").attach()
-      '';
     };
   };
 }

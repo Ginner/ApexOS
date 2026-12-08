@@ -21,11 +21,24 @@ myHomeModules.tuiPrograms.nixvim = {
 ```
 
 Set `root` to an existing directory. The index is optional; `:WikiIndex`
-opens or creates it. Wiki actions are scoped to this directory; regular
-Markdown files still get Treesitter, completion, tables, lists, and tasks.
+opens or creates it. Note templates apply only under `notes.root`.
 Start `nvim` without a filename for recent files, projects, and shortcuts:
 `w` finds a note, `s` searches note contents, and `d` opens today's journal.
 Reopen the start screen with `:Dashboard`.
+
+## Navigate any Markdown file
+
+With `notes.root` set, these normal-mode shortcuts work in `.md`, `.markdown`,
+and `.wiki` files, including project READMEs outside your wiki. Relative
+Markdown links resolve from the current file; no project index is required.
+
+| I want to… | Key or command |
+| --- | --- |
+| Move to the next / previous link | `Tab` / `Shift-Tab` |
+| Follow the link under the cursor or open a missing note | `Enter` |
+| Return to where I followed the link | `Backspace` |
+| Preview a linked text file | `Space fp`; scroll with `j` / `k`, close with `q` or `Esc` |
+| Jump to a heading in the current file | `Space wh` or `:WikiToc` |
 
 ## Find, link, and maintain notes
 
@@ -34,18 +47,13 @@ shortcuts work from outside the wiki too.
 
 | I want to… | Key or command |
 | --- | --- |
-| Open the wiki index | `Space ww` or `:WikiIndex` |
+| Open the configured notes index | `Space ww` or `:WikiIndex` |
 | Find a note by path | `Space wz` or `:NotesFind` |
-| Search the text of all notes | `Space W`, `Space w/`, or `:NotesGrep` |
+| Search note text under `notes.root` | `Space W`, `Space w/`, or `:NotesGrep` |
 | Find tagged notes | `Space wo` or `:WikiTags` |
-| Jump to a heading in this note | `Space wh` or `:WikiToc` |
 | Insert a link to an existing note | `Space wa` (normal/visual) or `Ctrl-Q` (insert) |
 | Make a link from the word under the cursor | `Enter` in normal mode |
 | Make a link from a phrase | Select the text and press `Enter`, or use `gl` with a motion (e.g. `gliw`) |
-| Follow a link or open a missing note | `Enter` in normal mode |
-| Preview a linked text file without leaving this note | `Space fp` in normal mode; scroll with `j` / `k`, close with `q` or `Esc` |
-| Return from a link | `Backspace` in normal mode |
-| Jump to the next or previous link | `Tab` / `Shift-Tab` in normal mode |
 | Open or create a note by name | `Space wn` or `:WikiOpen projects/my-note` |
 | Find backlinks to this note | `Space wgb` or `:WikiGraphFindBacklinks` |
 | Rename a note and update its backlinks | `Space wr` or `:WikiPageRename` |
@@ -72,7 +80,7 @@ also requires a PDF engine, such as LaTeX. If conversion fails, wiki.vim
 can still print an export path and leave a `note.md.tmp` next to the note.
 
 If normal-mode `Enter` doesn't create or follow a link, run
-`:verbose nmap <CR>` inside a file under the configured notes root. It
+`:verbose nmap <CR>` inside a Markdown file. It
 should show `<Plug>(wiki-link-follow)`. A build without `notes.root` set
 doesn't load wiki.vim.
 
@@ -87,8 +95,8 @@ doesn't load wiki.vim.
 | Link target in `[label](target)` | `viu` | `ciu` |
 
 The bracket-specific commands are built into Neovim. The link text objects
-come from wiki.vim and work in wiki buffers. In LaTeX buffers, VimTeX's
-`vid` and `cid` work inside the surrounding delimiters without specifying
+come from wiki.vim and also work in Markdown files outside the wiki. In LaTeX
+buffers, VimTeX's `vid` and `cid` work inside the surrounding delimiters without specifying
 the bracket type; `vad` includes the delimiters.
 
 ## Journal, reviews, and plans
