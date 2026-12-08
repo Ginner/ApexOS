@@ -18,6 +18,11 @@ for _, style in ipairs({
   map("x", style.key, "<Plug>(mkdx-text-" .. style.name .. "-v)", style.desc)
 end
 
+map("n", "<leader>ll", "<Plug>(mkdx-toggle-list-n)", "Toggle Markdown list item")
+map("x", "<leader>ll", "<Plug>(mkdx-toggle-list-v)", "Toggle Markdown list items")
+map("n", "<leader>lt", "<Plug>(mkdx-toggle-checklist-n)", "Toggle Markdown checklist item")
+map("x", "<leader>lt", "<Plug>(mkdx-toggle-checklist-v)", "Toggle Markdown checklist items")
+
 map("i", "<CR>", "<Plug>(mkdx-enter)", "Continue Markdown list")
 map("i", "<S-CR>", "<Plug>(mkdx-shift-enter)", "Continue list item on a new line")
 map("n", "o", "<Plug>(mkdx-o)", "Open a line below and continue Markdown list")
@@ -35,35 +40,8 @@ map("n", "<<", indent(-1, "<Plug>(mkdx-unindent)"), "Unindent Markdown list item
 map("i", "<C-t>", indent(1, "<Plug>(mkdx-indent-insert)"), "Indent Markdown list item")
 map("i", "<C-d>", indent(-1, "<Plug>(mkdx-unindent-insert)"), "Unindent Markdown list item")
 
-local next_state = {
-  [" "] = "/",
-  ["/"] = "x",
-  x = "-",
-  X = "-",
-  ["-"] = " ",
-  w = " ",
-}
-
 vim.api.nvim_buf_create_user_command(buf, "MarkdownToggleTask", function(args)
-  local lines = vim.api.nvim_buf_get_lines(buf, args.line1 - 1, args.line2, false)
-  local changed = false
-  for index, line in ipairs(lines) do
-    local marker, state, rest = line:match("^(%s*[-+*]%s+%[)(.)%](.*)$")
-    if not marker then
-      marker, state, rest = line:match("^(%s*%d+[.)]%s+%[)(.)%](.*)$")
-    end
-    if not marker then
-      marker, state, rest = line:match("^([ \t]+%d[%d.]*%.%d+%.?%s+%[)(.)%](.*)$")
-    end
-    if marker and next_state[state] and (rest == "" or rest:match("^%s")) then
-      local row = args.line1 + index - 2
-      if changed then
-        vim.cmd.undojoin()
-      end
-      vim.api.nvim_buf_set_text(buf, row, #marker, row, #marker + 1, { next_state[state] })
-      changed = true
-    end
-  end
+  require("apex.markdown-tasks").toggle(buf, args.line1, args.line2)
 end, { range = true, desc = "Cycle Markdown task states" })
 
 map("n", "<C-Space>", "<cmd>MarkdownToggleTask<CR>", "Cycle Markdown task state")

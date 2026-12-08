@@ -133,6 +133,7 @@ wiki root if the relative file doesn't exist.
 | Realign the table under the cursor | `Space tr` in table mode, or `:TableModeRealign` anytime |
 | Continue a list | `Enter` in insert mode or `o` / `O` in normal mode |
 | Indent or unindent a list item | `>>` / `<<` in normal mode, `Ctrl-T` / `Ctrl-D` in insert mode |
+| Toggle a bullet or checklist marker on a line or selection | `Space ll` / `Space lt` |
 | Change a task's state | `Ctrl-Space` in normal or visual mode, or `:MarkdownToggleTask` |
 | Wrap a word or selection in italic, strikethrough, or bold | `Space i`, `Space s`, or `Space b` |
 | Insert today's date in front of the cursor | `Space d` in normal mode |
@@ -149,6 +150,8 @@ Cell motions and column editing require table mode. `:Tableize` converts
 rows; add the Markdown header separator yourself if you didn't include one.
 
 Checkboxes cycle `[ ]` → `[/]` → `[x]` → `[-]` → `[ ]`. Legacy `[X]` and
-`[w]` are recognized as complete and won't-do. The toggle affects the
-selected task lines without changing their parents or children. Use the
-`mdtask` snippet to start a new task.
+`[w]` are recognized as complete and won't-do. `Ctrl-Space` adds an unchecked
+task marker to plain text or a regular list item. Cycling a parent applies
+its new state to its descendants; cycling a child updates its ancestors.
+A parent with mixed child states becomes `[/]`; if the children all have
+the same state, the parent reflects that state.
