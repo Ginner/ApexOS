@@ -73,6 +73,21 @@ If normal-mode `Enter` doesn't create or follow a link, run
 should show `<Plug>(wiki-link-follow)`. A build without `notes.root` set
 doesn't load wiki.vim.
 
+## Edit inside delimiters
+
+| Target | Select | Change |
+| --- | --- | --- |
+| Inside `(...)` | `vi(` | `ci(` |
+| Inside `[...]` | `vi[` | `ci[` |
+| Inside `{...}` | `vi{` | `ci{` |
+| Link label in `[label](target)` | `vit` | `cit` |
+| Link target in `[label](target)` | `viu` | `ciu` |
+
+The bracket-specific commands are built into Neovim. The link text objects
+come from wiki.vim and work in wiki buffers. In LaTeX buffers, VimTeX's
+`vid` and `cid` work inside the surrounding delimiters without specifying
+the bracket type; `vad` includes the delimiters.
+
 ## Journal, reviews, and plans
 
 | I want to… | Key or command |
