@@ -40,7 +40,8 @@ shortcuts work from outside the wiki too.
 | Find tagged notes | `Space wo` or `:WikiTags` |
 | Jump to a heading in this note | `Space wh` or `:WikiToc` |
 | Insert a link to an existing note | `Space wa` (normal/visual) or `Ctrl-Q` (insert) |
-| Make a link from some text | Select the text and press `Enter`, or use `gl` with a motion (e.g. `gliw`) |
+| Make a link from the word under the cursor | `Enter` in normal mode |
+| Make a link from a phrase | Select the text and press `Enter`, or use `gl` with a motion (e.g. `gliw`) |
 | Follow a link or open a missing note | `Enter` in normal mode |
 | Return from a link | `Backspace` in normal mode |
 | Jump to the next or previous link | `Tab` / `Shift-Tab` in normal mode |
@@ -59,6 +60,18 @@ Add `:topic:` to a note to make it discoverable via the tag picker.
 
 Existing notes are saved when following wiki links. Write new notes with
 `:w` to keep them.
+
+`:WikiExport` passes the whole buffer (or the selected line range) to Pandoc.
+It defaults to a PDF in Neovim's temporary directory and doesn't open it.
+Use `:WikiExport note.html` to write HTML, or `:WikiExport -view note.pdf`
+to open the PDF after exporting. Pandoc must be available to Neovim; PDF
+also requires a PDF engine, such as LaTeX. If conversion fails, wiki.vim
+can still print an export path and leave a `note.md.tmp` next to the note.
+
+If normal-mode `Enter` doesn't create or follow a link, run
+`:verbose nmap <CR>` inside a file under the configured notes root. It
+should show `<Plug>(wiki-link-follow)`. A build without `notes.root` set
+doesn't load wiki.vim.
 
 ## Journal, reviews, and plans
 
@@ -121,6 +134,8 @@ wiki root if the relative file doesn't exist.
 | Continue a list | `Enter` in insert mode or `o` / `O` in normal mode |
 | Indent or unindent a list item | `>>` / `<<` in normal mode, `Ctrl-T` / `Ctrl-D` in insert mode |
 | Change a task's state | `Ctrl-Space` in normal or visual mode, or `:MarkdownToggleTask` |
+| Wrap a word or selection in italic, strikethrough, or bold | `Space i`, `Space s`, or `Space b` |
+| Insert today's date in front of the cursor | `Space d` in normal mode |
 
 Markdown uses two spaces per indentation step. In a consecutive numbered
 list, `>>` or `Ctrl-T` nests an item under its previous sibling, and `<<`

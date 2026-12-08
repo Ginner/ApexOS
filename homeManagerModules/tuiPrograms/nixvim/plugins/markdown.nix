@@ -23,12 +23,16 @@
             conceal = 0;
             fragment.complete = 0;
           };
-          tokens.enter = [
-            "-"
-            "*"
-            "+"
-            ">"
-          ];
+          tokens = {
+            enter = [
+              "-"
+              "*"
+              "+"
+              ">"
+            ];
+            italic = "_";
+            strike = "~~";
+          };
         };
       };
       extraFiles."after/ftplugin/markdown.lua".source = ./markdown.lua;

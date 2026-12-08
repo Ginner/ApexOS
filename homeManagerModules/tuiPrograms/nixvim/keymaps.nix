@@ -92,9 +92,16 @@
         mode = "n";
       }
       {
-        action = ''"=strftime("%Y.%m.%d")<CR>P'';
+        action.__raw = ''
+          function()
+            local row, column = unpack(vim.api.nvim_win_get_cursor(0))
+            vim.api.nvim_buf_set_text(0, row - 1, column, row - 1, column, { os.date("%Y.%m.%d") })
+            vim.api.nvim_win_set_cursor(0, { row, column })
+          end
+        '';
         key = "<leader>d";
         mode = "n";
+        options.desc = "Insert today's date in front of the cursor";
       }
       {
         action = ''(v:count > 5 ? "m'" . v:count : "") . "j"'';

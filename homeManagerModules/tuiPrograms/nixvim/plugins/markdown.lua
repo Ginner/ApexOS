@@ -9,6 +9,15 @@ local function map(mode, key, action, desc)
   vim.keymap.set(mode, key, action, { buffer = buf, silent = true, desc = desc })
 end
 
+for _, style in ipairs({
+  { key = "<leader>i", name = "italic", desc = "Italicize Markdown text" },
+  { key = "<leader>s", name = "strike", desc = "Strike through Markdown text" },
+  { key = "<leader>b", name = "bold", desc = "Bold Markdown text" },
+}) do
+  map("n", style.key, "<Plug>(mkdx-text-" .. style.name .. "-n)", style.desc)
+  map("x", style.key, "<Plug>(mkdx-text-" .. style.name .. "-v)", style.desc)
+end
+
 map("i", "<CR>", "<Plug>(mkdx-enter)", "Continue Markdown list")
 map("i", "<S-CR>", "<Plug>(mkdx-shift-enter)", "Continue list item on a new line")
 map("n", "o", "<Plug>(mkdx-o)", "Open a line below and continue Markdown list")
