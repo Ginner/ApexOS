@@ -2,6 +2,7 @@
 
 {
   config = lib.mkIf config.myHomeModules.tuiPrograms.nixvim.enable {
+    programs.nixvim.extraFiles."lua/apex/file_preview.lua".source = ./file_preview.lua;
     programs.nixvim.keymaps = [
       {
         action = "<cmd>Telescope live_grep<CR>";
@@ -10,6 +11,12 @@
       {
         action = "<cmd>Telescope find_files<CR>";
         key = "<leader>ff";
+      }
+      {
+        action = ''<cmd>lua require("apex.file_preview").open()<CR>'';
+        key = "<leader>fp";
+        mode = "n";
+        options.desc = "Preview the linked file under the cursor";
       }
       {
         action = "<cmd>UndotreeToggle<CR>";

@@ -43,6 +43,7 @@ shortcuts work from outside the wiki too.
 | Make a link from the word under the cursor | `Enter` in normal mode |
 | Make a link from a phrase | Select the text and press `Enter`, or use `gl` with a motion (e.g. `gliw`) |
 | Follow a link or open a missing note | `Enter` in normal mode |
+| Preview a linked text file without leaving this note | `Space fp` in normal mode; scroll with `j` / `k`, close with `q` or `Esc` |
 | Return from a link | `Backspace` in normal mode |
 | Jump to the next or previous link | `Tab` / `Shift-Tab` in normal mode |
 | Open or create a note by name | `Space wn` or `:WikiOpen projects/my-note` |
@@ -56,6 +57,8 @@ For headings use `[label](note.md#heading-slug)` or `[[note#Heading]]`.
 For an existing local resource such as a PDF, use its relative path in a
 Markdown link, e.g. `[manual](../resources/manual.pdf)`. Web links and
 local resources open through the system's default application.
+`Space fp` shows the saved file in a read-only floating window. It also
+works on local filenames outside the wiki.
 Add `:topic:` to a note to make it discoverable via the tag picker.
 
 Existing notes are saved when following wiki links. Write new notes with
