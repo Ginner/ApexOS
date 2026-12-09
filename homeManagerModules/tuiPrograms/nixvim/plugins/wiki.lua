@@ -7,8 +7,7 @@ local function notes_root()
   end
 end
 
-local function relative_to_buffer(path)
-  local directory = vim.fn.expand("%:p:h")
+local function relative_path(directory, path)
   local prefix = ""
   while true do
     local relative = vim.fs.relpath(directory, path)
@@ -18,6 +17,37 @@ local function relative_to_buffer(path)
     directory = vim.fs.dirname(directory)
     prefix = "../" .. prefix
   end
+end
+
+local function encode_path(path)
+  return vim.fn["wiki#url#utils#url_encode_specific"](path, "% +()#?<>:")
+end
+
+function M.relative_completions(ctx, items)
+  local client = vim.lsp.get_clients({ bufnr = ctx.bufnr, name = "marksman" })[1]
+  if not client or not client.root_dir then
+    return items
+  end
+  local directory = vim.fs.dirname(vim.api.nvim_buf_get_name(ctx.bufnr))
+  for _, item in ipairs(items) do
+    local edit = item.textEdit
+    if item.client_id == client.id and edit then
+      -- Marksman can replace just the destination, or an entire unfinished [label]( link.
+      local label, url = edit.newText:match("^(%[.*%]%()(/.+)%)$")
+      url = url or edit.newText
+      local path, anchor = url:match("^/([^/#][^#]*)(.*)$")
+      if path then
+        path = vim.uri_decode(path)
+        -- Only inline file/heading candidates use the workspace path as their label.
+        if item.label == path or vim.startswith(item.label, path .. " / ") then
+          local target = vim.fs.joinpath(client.root_dir, path)
+          local relative = encode_path(relative_path(directory, target)) .. anchor
+          edit.newText = label and (label .. relative .. ")") or relative
+        end
+      end
+    end
+  end
+  return items
 end
 
 local function with_root(action)
@@ -62,7 +92,13 @@ function M.setup(opts)
         return (directory or "") .. slug
       end,
       path_transform = function(path)
-        return vim.fn["wiki#url#utils#url_encode_specific"](relative_to_buffer(path), "% +()#")
+        if opts.markdownLinkStyle == "root-relative" then
+          local from_root = vim.fs.relpath(vim.fn["wiki#get_root"](), path)
+          if from_root then
+            return "/" .. encode_path(from_root)
+          end
+        end
+        return encode_path(relative_path(vim.fn.expand("%:p:h"), path))
       end,
       link_text = function(path)
         return vim.fn["wiki#toc#get_page_title"](path)

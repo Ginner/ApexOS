@@ -9,6 +9,7 @@ myHomeModules.tuiPrograms.nixvim = {
   enable = true;
   notes = {
     root = "~/Notes";
+    # markdownLinkStyle = "file-relative"; # Default; also accepts "root-relative".
     # indexName = "current"; # Use current.md instead of index.md.
     # journalDirectory = "Meta/Journal";
     # reviewDirectory = "Meta/Reviews";
@@ -31,6 +32,15 @@ Reopen the start screen with `:Dashboard`.
 With `notes.root` set, these normal-mode shortcuts work in `.md`, `.markdown`,
 and `.wiki` files, including project READMEs outside your wiki. Relative
 Markdown links resolve from the current file; no project index is required.
+
+By default, both `Space wa` and Marksman completion insert paths relative to
+the file you're editing. For example, from `docs/setup.md` a link to a sibling
+is `[Usage](usage.md)`, and a link one directory up is `[Home](../README.md)`.
+`Enter` and `Space fp` use those same paths even outside the wiki.
+Set `notes.markdownLinkStyle = "root-relative"` to generate links with a
+leading `/` instead. The picker uses the wiki root; Marksman uses its project
+root, which can differ outside the wiki. This setting affects new inline
+Markdown links, not existing links or `[[wikilinks]]`.
 
 | I want to… | Key or command |
 | --- | --- |

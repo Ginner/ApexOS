@@ -35,6 +35,15 @@ in
       description = "Name of the wiki landing page without its extension.";
     };
 
+    markdownLinkStyle = lib.mkOption {
+      type = lib.types.enum [
+        "file-relative"
+        "root-relative"
+      ];
+      default = "file-relative";
+      description = "Path style for new Markdown links inserted by the wiki picker or completed by Marksman.";
+    };
+
     journalDirectory = lib.mkOption {
       type = relativeDirectory;
       default = "journal";
@@ -78,6 +87,11 @@ in
       extraPlugins = [ pkgs.vimPlugins.wiki-vim ];
       extraFiles."lua/apex/wiki.lua".source = ./wiki.lua;
       plugins.telescope.extensions.ui-select.enable = true;
+      plugins.blink-cmp.settings.sources.providers.lsp.transform_items =
+        lib.mkIf (notes.markdownLinkStyle == "file-relative")
+          {
+            __raw = ''require("apex.wiki").relative_completions'';
+          };
       extraConfigLuaPre = ''
         require("apex.wiki").setup(${config.lib.nixvim.toLuaObject notes})
       '';
