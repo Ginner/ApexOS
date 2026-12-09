@@ -50,6 +50,32 @@ Markdown links, not existing links or `[[wikilinks]]`.
 | Preview a linked text file | `Space fp`; scroll with `j` / `k`, close with `q` or `Esc` |
 | Jump to a heading in the current file | `Space wh` or `:WikiToc` |
 
+## Move long URLs out of the paragraph
+
+Put the cursor on `[manual](https://example.org/docs/manual)` and press
+**`Space lc`** in normal mode. [link.vim](https://github.com/qadzek/link.vim)
+changes it to `[manual][0]` and adds `[0]: https://example.org/docs/manual`
+under `## Links` at the bottom of the file. A bare URL becomes `[0]` instead.
+Conversion is on demand and works in Markdown without a wiki root.
+
+| I want to… | Key or command |
+| --- | --- |
+| Convert one URL on the current line | `Space lc` or `:LinkConvertSingle` |
+| Convert URLs on selected lines | Select lines with `V`, then `Space lc` (or `:'<,'>LinkConvertRange`) |
+| Convert URLs throughout the document | `:LinkConvertAll` |
+| See the URL behind a numbered reference | `:LinkPeek` |
+| Jump between a reference and its definition | `:LinkJump` |
+| Renumber references, merge duplicates, and remove unused definitions | `:LinkReformat` |
+
+link.vim manages **numeric** labels. `:LinkReformat` rebuilds the reference
+section; keep prose and named definitions outside that block. Conversion skips
+internal links so file-relative Markdown links and `[[wikilinks]]` stay inline.
+
+For navigation, wiki.vim's `Tab` / `Shift-Tab` and `Enter` overlap with
+`:LinkNext` / `:LinkPrev` and `:LinkOpen`. `:LinkPeek` shows the reference
+definition; `Space fp` shows the contents of a local file. Marksman still
+supplies link completions. See `:help link-usage` for the full command list.
+
 ## Find, link, and maintain notes
 
 `Space` is the leader key. The search, index, journal, review, and plan

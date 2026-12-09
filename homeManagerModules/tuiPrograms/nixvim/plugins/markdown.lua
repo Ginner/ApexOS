@@ -18,6 +18,8 @@ for _, style in ipairs({
   map("x", style.key, "<Plug>(mkdx-text-" .. style.name .. "-v)", style.desc)
 end
 
+map("n", "<leader>lc", "<Plug>(LinkVim-ConvertSingle)", "Convert URL to a reference link")
+map("x", "<leader>lc", "<Plug>(LinkVim-ConvertRange)", "Convert URLs on selected lines to reference links")
 map("n", "<leader>ll", "<Plug>(mkdx-toggle-list-n)", "Toggle Markdown list item")
 map("x", "<leader>ll", "<Plug>(mkdx-toggle-list-v)", "Toggle Markdown list items")
 map("n", "<leader>lt", "<Plug>(mkdx-toggle-checklist-n)", "Toggle Markdown checklist item")

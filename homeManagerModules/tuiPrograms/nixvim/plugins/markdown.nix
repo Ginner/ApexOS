@@ -9,10 +9,12 @@
   config = lib.mkIf config.myHomeModules.tuiPrograms.nixvim.enable {
     programs.nixvim = {
       extraPlugins = with pkgs.vimPlugins; [
+        link-vim
         mkdx
         vim-table-mode
       ];
       globals = {
+        link_disable_internal_links = 1;
         table_mode_corner = "|";
         table_mode_syntax = 0;
         "mkdx#settings" = {
