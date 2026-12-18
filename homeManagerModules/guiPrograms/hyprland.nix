@@ -213,6 +213,22 @@ in
 
     services.hypridle = {
       enable = true;
+      # Preserve pending DPMS wake events when an idle inhibitor is released.
+      # Remove this override once nixpkgs includes https://github.com/hyprwm/hypridle/pull/215.
+      package = lib.mkDefault (
+        if pkgs.hypridle.version == "0.1.8" then
+          pkgs.hypridle.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [
+              (pkgs.fetchpatch {
+                url = "https://github.com/hyprwm/hypridle/commit/3b6ad31af62185a3565e39f55969b4fa73853ead.patch";
+                hash = "sha256-rRklX2dkRctKoqMFIf5PYq6/wL+nBopHpOaVPbM/BL8=";
+              })
+            ];
+          })
+        else
+          lib.warn "ApexOS: Using stock Hypridle ${pkgs.hypridle.version}. Verify PR #215 and remove the temporary override in homeManagerModules/guiPrograms/hyprland.nix."
+            pkgs.hypridle
+      );
       settings = {
         general = {
           lock_cmd = "pidof hyprlock || hyprlock";
